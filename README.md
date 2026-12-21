@@ -718,6 +718,9 @@ hermi-user (Parent)
 │
 └── hermi-spring-shell (Phase 2 Layer: Framework)
     ├── pom.xml
+    ├── src/main/java/org/hermi/user/shared/jpa
+    │   ├── UserEntity.java                           (Spring Data Entity)
+    │   └── JpaUserRepository.java                    (Spring Data JPA Repository)   │
     └── src/main/java/org/hermi/user/find/shell
         ├── FindUserController.java                   (Spring RestController)
         ├── FindUserConsumer.java                     (Spring KafkaConsumer)
@@ -728,9 +731,8 @@ hermi-user (Parent)
         │    ├── LexisNexisUserAuditor.java           (Vendor Auditor)
         │    └── LexisNexisUserClient.java            (Vendor Client)
         ├── repository
-        │    ├── JpaSaveUserRepository.java          (Production Implementation)
-        │    ├── JpaUserMapper.java                   (Vendor Mapper)
-        │    └── JpaUserRepository.java               (Vendor Repository)
+        │    ├── JpaSaveUserRepository.java           (Production Implementation)
+        │    └── JpaUserMapper.java                   (Vendor Mapper)
         └── messenger
             ├── KafkaNotifyUserFoundMessenger.java    (Production Implementation)
             ├── KafkaUserMapper.java                  (Vendor Mapper)
@@ -741,6 +743,10 @@ hermi-user (Single Module Project)
 ├── pom.xml                                           (Single Project POM)
 │
 ├── src/main/java
+│   ├── org/hermi/user/shared/jpa
+│   │   ├── UserEntity.java                           (Spring Data Entity)
+│   │   └── JpaUserRepository.java                    (Spring Data JPA Repository)
+│   │
 │   └── org/hermi/user/find
 │       ├── usecase                                   (Phase 1 Layer: Pure Java Core & Contracts)
 │       │   ├── FindUserUseCase.java                  (Use Case Contract)
@@ -761,8 +767,7 @@ hermi-user (Single Module Project)
 │           │   └── LexisNexisUserClient.java         (Vendor HTTP Client)
 │           ├── repository
 │           │   ├── JpaSaveUserRepository.java        (Production Adapter Implementation)
-│           │   ├── JpaUserMapper.java                (Vendor Mapper)
-│           │   └── JpaUserRepository.java            (Spring Data JPA Repository)
+│           │   └── JpaUserMapper.java                (Spring Data JPA Repository)
 │           └── messenger
 │               ├── KafkaNotifyUserFoundMessenger.java (Production Adapter Implementation)
 │               ├── KafkaUserMapper.java              (Vendor Mapper)
